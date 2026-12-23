@@ -1,0 +1,16 @@
+.DS_Store
+*.app/
+*.zip
+*.ics
+*.xcuserstate
+xcuserdata/
+Dashboard/.derived/
+Dashboard/.module-cache/
+Dashboard/control/
+Dashboard/progress.json
+Dashboard/schedule.json
+Dashboard/schedule.js
+Dashboard/build_schedule.py
+Dashboard/preview.png
+STUDY_PLAN*.md
+EXAM_PREP_STATUS.md

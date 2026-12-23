@@ -1,0 +1,421 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A0000000000000000000001A /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014 /* App.swift */; };
+		A0000000000000000000001B /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* Widgets.swift */; };
+		A0000000000000000000001C /* schedule.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* schedule.json */; };
+		A0000000000000000000001D /* ExamPrepWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A00000000000000000000012 /* ExamPrepWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A00000000000000000000080 /* StudyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000040 /* StudyModels.swift */; };
+		A00000000000000000000081 /* FocusLensLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000041 /* FocusLensLauncher.swift */; };
+		A00000000000000000000082 /* DashboardWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000042 /* DashboardWindow.swift */; };
+		A00000000000000000000083 /* DashboardBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000043 /* DashboardBridge.swift */; };
+		A00000000000000000000084 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000044 /* Notifications.swift */; };
+		A00000000000000000000085 /* MiniWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000045 /* MiniWidgets.swift */; };
+		A00000000000000000000086 /* GlassDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000046 /* GlassDesign.swift */; };
+		A00000000000000000000087 /* WidgetTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000047 /* WidgetTimeline.swift */; };
+		A00000000000000000000088 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000048 /* WidgetViews.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A0000000000000000000001E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A00000000000000000000003;
+			remoteInfo = ExamPrepWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A0000000000000000000000B /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A0000000000000000000001D /* ExamPrepWidgets.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A0000000000000000000000D /* FocusLens.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "FocusLens.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000012 /* ExamPrepWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ExamPrepWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000014 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		A00000000000000000000015 /* Widgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets.swift; sourceTree = "<group>"; };
+		A00000000000000000000016 /* schedule.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = schedule.json; sourceTree = "<group>"; };
+		A00000000000000000000017 /* XcodeApp-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "XcodeApp-Info.plist"; sourceTree = "<group>"; };
+		A00000000000000000000018 /* XcodeWidget-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "XcodeWidget-Info.plist"; sourceTree = "<group>"; };
+		A00000000000000000000019 /* widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = widget.entitlements; sourceTree = "<group>"; };
+		A00000000000000000000040 /* StudyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyModels.swift; sourceTree = "<group>"; };
+		A00000000000000000000041 /* FocusLensLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusLensLauncher.swift; sourceTree = "<group>"; };
+		A00000000000000000000042 /* DashboardWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardWindow.swift; sourceTree = "<group>"; };
+		A00000000000000000000043 /* DashboardBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardBridge.swift; sourceTree = "<group>"; };
+		A00000000000000000000044 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		A00000000000000000000045 /* MiniWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniWidgets.swift; sourceTree = "<group>"; };
+		A00000000000000000000046 /* GlassDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassDesign.swift; sourceTree = "<group>"; };
+		A00000000000000000000047 /* WidgetTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTimeline.swift; sourceTree = "<group>"; };
+		A00000000000000000000048 /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
+		A00000000000000000000049 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		A0000000000000000000004A /* dashboard.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = dashboard.css; sourceTree = "<group>"; };
+		A0000000000000000000004B /* dashboard.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = dashboard.js; sourceTree = "<group>"; };
+		A0000000000000000000004C /* schedule.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = schedule.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000009 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000013 /* Dashboard */,
+				A00000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A0000000000000000000000D /* FocusLens.app */,
+				A00000000000000000000012 /* ExamPrepWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000013 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000014 /* App.swift */,
+				A00000000000000000000015 /* Widgets.swift */,
+				A00000000000000000000016 /* schedule.json */,
+				A00000000000000000000017 /* XcodeApp-Info.plist */,
+				A00000000000000000000018 /* XcodeWidget-Info.plist */,
+				A00000000000000000000019 /* widget.entitlements */,
+				A0000000000000000000004C /* schedule.js */,
+				A0000000000000000000004B /* dashboard.js */,
+				A0000000000000000000004A /* dashboard.css */,
+				A00000000000000000000049 /* index.html */,
+				A00000000000000000000048 /* WidgetViews.swift */,
+				A00000000000000000000047 /* WidgetTimeline.swift */,
+				A00000000000000000000046 /* GlassDesign.swift */,
+				A00000000000000000000045 /* MiniWidgets.swift */,
+				A00000000000000000000044 /* Notifications.swift */,
+				A00000000000000000000043 /* DashboardBridge.swift */,
+				A00000000000000000000042 /* DashboardWindow.swift */,
+				A00000000000000000000041 /* FocusLensLauncher.swift */,
+				A00000000000000000000040 /* StudyModels.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000002 /* FocusLens */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000007 /* Build configuration list for PBXNativeTarget FocusLens */;
+			buildPhases = (
+				A000000000000000000000A0 /* Swift style check */,
+				A00000000000000000000008 /* Sources */,
+				A00000000000000000000009 /* Frameworks */,
+				A0000000000000000000000A /* Resources */,
+				A0000000000000000000000B /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A0000000000000000000000C /* PBXTargetDependency */,
+			);
+			name = FocusLens;
+			productName = FocusLens;
+			productReference = A0000000000000000000000D /* FocusLens.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A00000000000000000000003 /* ExamPrepWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0000000000000000000000E /* Build configuration list for PBXNativeTarget "ExamPrepWidgets" */;
+			buildPhases = (
+				A0000000000000000000000F /* Sources */,
+				A00000000000000000000010 /* Frameworks */,
+				A00000000000000000000011 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ExamPrepWidgets;
+			productName = ExamPrepWidgets;
+			productReference = A00000000000000000000012 /* ExamPrepWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				TargetAttributes = {
+					A00000000000000000000002 = {
+						CreatedOnToolsVersion = 27.3;
+						ProvisioningStyle = Automatic;
+					};
+					A00000000000000000000003 = {
+						CreatedOnToolsVersion = 27.3;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000004 /* Build configuration list for PBXProject "ExamPrep" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000005;
+			productRefGroup = A00000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000002 /* FocusLens */,
+				A00000000000000000000003 /* ExamPrepWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0000000000000000000000A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000011 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000000000000000000001C /* schedule.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A000000000000000000000A0 /* Swift style check */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Swift style check";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if xcrun --find swift-format >/dev/null 2>&1; then\n  xcrun swift-format lint --configuration \"$SRCROOT/.swift-format\" \"$SRCROOT\"/Dashboard/*.swift\nelse\n  echo \"warning: swift-format unavailable in selected toolchain\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000000000000000000001A /* App.swift in Sources */,
+				A00000000000000000000086 /* GlassDesign.swift in Sources */,
+				A00000000000000000000085 /* MiniWidgets.swift in Sources */,
+				A00000000000000000000084 /* Notifications.swift in Sources */,
+				A00000000000000000000083 /* DashboardBridge.swift in Sources */,
+				A00000000000000000000082 /* DashboardWindow.swift in Sources */,
+				A00000000000000000000081 /* FocusLensLauncher.swift in Sources */,
+				A00000000000000000000080 /* StudyModels.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0000000000000000000000F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000000000000000000001B /* Widgets.swift in Sources */,
+				A00000000000000000000088 /* WidgetViews.swift in Sources */,
+				A00000000000000000000087 /* WidgetTimeline.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A0000000000000000000000C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A00000000000000000000003 /* ExamPrepWidgets */;
+			targetProxy = A0000000000000000000001E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A0000000000000000000001F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A00000000000000000000020 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A00000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Dashboard/XcodeApp-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zunayedology.examprep;
+				PRODUCT_NAME = FocusLens;
+			};
+			name = Debug;
+		};
+		A00000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Dashboard/XcodeApp-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zunayedology.examprep;
+				PRODUCT_NAME = FocusLens;
+			};
+			name = Release;
+		};
+		A00000000000000000000023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Dashboard/widget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Dashboard/XcodeWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zunayedology.examprep.widgets;
+				PRODUCT_NAME = ExamPrepWidgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		A00000000000000000000024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Dashboard/widget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Dashboard/XcodeWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zunayedology.examprep.widgets;
+				PRODUCT_NAME = ExamPrepWidgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000004 /* Build configuration list for PBXProject "ExamPrep" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0000000000000000000001F /* Debug */,
+				A00000000000000000000020 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A00000000000000000000007 /* Build configuration list for PBXNativeTarget FocusLens */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000021 /* Debug */,
+				A00000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A0000000000000000000000E /* Build configuration list for PBXNativeTarget "ExamPrepWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000023 /* Debug */,
+				A00000000000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000001 /* Project object */;
+}
