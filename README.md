@@ -1,11 +1,13 @@
 # FocusLens
 
+<img src="Dashboard/Assets/FocusLens.png" width="128" alt="FocusLens app icon">
+
 A macOS study planner with a dashboard, reminders, native WidgetKit widgets and Liquid Glass controls. FocusLens keeps running when its window is closed; reopen it from the Focus menu bar item or the Dock.
 
 ## Run with Xcode
 
 1. On a fresh checkout, run `python3 Dashboard/setup_demo.py` to generate a sample schedule (existing schedules are never overwritten).
-2. Open `ExamPrep.xcodeproj`, select the **FocusLens** scheme, then Run. Both targets use **Sign to Run Locally**, with no Apple development team required.
+2. Open `FocusLens.xcodeproj`, select the **FocusLens** scheme, then Run. Both targets use **Sign to Run Locally**, with no Apple development team required.
 3. Right-click the desktop, choose Edit Widgets, and search for FocusLens. Select Exam Countdown or Study Session. macOS controls the actual tinted/clear widget appearance; on macOS 26+ the app uses native SwiftUI glass controls, and older versions use material fallbacks.
 4. Allow notifications if desired. The app's menu contains Hide Dashboard and Quit FocusLens; only the latter stops the app. The dashboard content uses WebKit and translucent CSS surfaces.
 

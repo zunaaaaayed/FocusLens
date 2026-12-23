@@ -20,6 +20,7 @@
 		A00000000000000000000086 /* GlassDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000046 /* GlassDesign.swift */; };
 		A00000000000000000000087 /* WidgetTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000047 /* WidgetTimeline.swift */; };
 		A00000000000000000000088 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000048 /* WidgetViews.swift */; };
+		A000000000000000000000A2 /* FocusLens.icns in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000A1 /* FocusLens.icns */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -68,6 +69,7 @@
 		A0000000000000000000004A /* dashboard.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = dashboard.css; sourceTree = "<group>"; };
 		A0000000000000000000004B /* dashboard.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = dashboard.js; sourceTree = "<group>"; };
 		A0000000000000000000004C /* schedule.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = schedule.js; sourceTree = "<group>"; };
+		A000000000000000000000A1 /* FocusLens.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Assets/FocusLens.icns; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -114,6 +116,7 @@
 				A00000000000000000000017 /* XcodeApp-Info.plist */,
 				A00000000000000000000018 /* XcodeWidget-Info.plist */,
 				A00000000000000000000019 /* widget.entitlements */,
+				A000000000000000000000A1 /* FocusLens.icns */,
 				A0000000000000000000004C /* schedule.js */,
 				A0000000000000000000004B /* dashboard.js */,
 				A0000000000000000000004A /* dashboard.css */,
@@ -214,6 +217,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A000000000000000000000A2 /* FocusLens.icns in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
