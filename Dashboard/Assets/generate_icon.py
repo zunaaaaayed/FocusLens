@@ -59,4 +59,4 @@ d.rounded_rectangle((655,549,858,752),radius=55,outline=(180,255,244,240),width=
 points=[(705,645),(742,682),(812,610)];d.line(points,fill=(248,255,255,255),width=26,joint='curve')
 for x,y in [points[0],points[-1]]: d.ellipse((x-13,y-13,x+13,y+13),fill=(248,255,255,255))
 im.save(root/'FocusLens.png',optimize=True)
-im.save(root/'FocusLens.icns',format='ICNS')
+im.save(root/'FocusLensStudy.icns',format='ICNS')

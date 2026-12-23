@@ -84,6 +84,13 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMess
         mainMenu.addItem(mainItem)
         NSApp.mainMenu = mainMenu
         NSApp.activate(ignoringOtherApps: true)
+        // Use the packaged artwork directly so a stale LaunchServices icon cannot persist in the Dock.
+        if let iconFile = Bundle.main.object(forInfoDictionaryKey: "CFBundleIconFile") as? String,
+            let url = Bundle.main.resourceURL?.appendingPathComponent(iconFile),
+            let icon = NSImage(contentsOf: url)
+        {
+            NSApp.applicationIconImage = icon
+        }
         menuItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         menuItem.button?.title = "◉ Focus"
         let menu = NSMenu()
