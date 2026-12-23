@@ -32,7 +32,7 @@ The sample plan is generated locally. Your real schedule files and progress are 
 
 ## Flexible routine and backlog
 
-Use the quick buttons on a current or next study session today, or click **Adjust** beside any unfinished session on today's agenda. Extensions add 15, 30, or 60 minutes and preserve the original gaps between later flexible blocks. Fixed exams and already-started or completed sessions are not moved. If later work no longer fits before a fixed session or midnight, FocusLens moves it into the backlog; extensions that themselves cannot fit are rejected.
+Use the quick buttons on a current or next study session today, or click **Adjust** beside any unfinished session on today's agenda. Extensions add 15, 30, or 60 minutes and preserve the original gaps between later flexible blocks. Fixed exams and already-started or completed sessions are not moved. If later work no longer fits before a fixed session or 1:00 AM the following morning, FocusLens moves it into the backlog; extensions that themselves cannot fit are rejected.
 
 Add remaining work to backlog with an estimated duration. The backlog panel lets you pick a new date and time, with a suggested after-plan slot that leaves a buffer. Conflicting or past times are rejected. Undo the most recent routine change from the dashboard. The original timetable stays intact; `Dashboard/routine.json` stores private adjustments. The dashboard, mini windows and local notifications use the effective timetable. Native WidgetKit widgets still read their bundled schedule, and Google Calendar is not automatically changed.
 

@@ -77,26 +77,39 @@ func validRoutine(_ routine: RoutineState, base: [Day]) -> Bool {
     date.timeZone = TimeZone(identifier: "Europe/Paris")
     date.dateFormat = "yyyy-MM-dd"
     date.isLenient = false
-    func mins(_ value: String) -> Int? {
-        let items = value.split(separator: ":")
-        guard value.count == 5, items.count == 2, items.allSatisfy({ $0.count == 2 }),
-            let hour = Int(items[0]), let minute = Int(items[1]), (0...23).contains(hour),
-            (0...59).contains(minute)
-        else { return nil }
-        return 60 * hour + minute
-    }
     for slot in routine.overrides.values {
         guard let day = date.date(from: slot.date), date.string(from: day) == slot.date,
-            let start = mins(slot.start), let end = mins(slot.end), start < end
+            let start = studyMinutes(slot.start), let end = studyMinutes(slot.end), start < end
         else { return false }
     }
     for day in effectiveStudySchedule(base: base, routine: routine) {
         var previousEnd = -1
         for block in day.blocks {
-            guard let start = mins(block.start), let end = mins(block.end), start >= previousEnd, end > start
+            guard let start = studyMinutes(block.start), let end = studyMinutes(block.end),
+                start >= previousEnd, end > start
             else { return false }
             previousEnd = end
         }
     }
     return true
+}
+
+/// Times from 24:00 to 25:00 belong to the preceding study day.
+func studyMinutes(_ value: String) -> Int? {
+    let items = value.split(separator: ":")
+    guard value.count == 5, items.count == 2, items.allSatisfy({ $0.count == 2 }), let hour = Int(items[0]),
+        let minute = Int(items[1]), (0...25).contains(hour), (0...59).contains(minute),
+        60 * hour + minute <= 1500
+    else { return nil }
+    return 60 * hour + minute
+}
+
+func studyDate(day: String, clock: String, formatter: DateFormatter) -> Date? {
+    guard let minutes = studyMinutes(clock), let midnight = formatter.date(from: day + " 00:00") else {
+        return nil
+    }
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = formatter.timeZone
+    guard let date = calendar.date(byAdding: .day, value: minutes / 1440, to: midnight) else { return nil }
+    return calendar.date(bySettingHour: minutes % 1440 / 60, minute: minutes % 60, second: 0, of: date)
 }

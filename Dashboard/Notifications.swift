@@ -57,8 +57,8 @@ extension App {
             }
             for b in day.blocks {
                 guard b.noCheck || progress[b.id] != "done" else { continue }
-                guard let start = formatter.date(from: day.date + " " + b.start),
-                    let end = formatter.date(from: day.date + " " + b.end)
+                guard let start = studyDate(day: day.date, clock: b.start, formatter: formatter),
+                    let end = studyDate(day: day.date, clock: b.end, formatter: formatter)
                 else { continue }
                 add(
                     b.id + "-before", start.addingTimeInterval(-600), "Starting in 10 minutes",

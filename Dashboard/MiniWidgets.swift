@@ -62,8 +62,8 @@ final class MiniStudyModel: ObservableObject {
         entries = days.flatMap { day in
             day.blocks.compactMap { b in
                 guard b.noCheck || progress[b.id] != "done" else { return nil }
-                guard let start = f.date(from: day.date + " " + b.start),
-                    let end = f.date(from: day.date + " " + b.end)
+                guard let start = studyDate(day: day.date, clock: b.start, formatter: f),
+                    let end = studyDate(day: day.date, clock: b.end, formatter: f)
                 else { return nil }
                 return MiniEntry(
                     id: b.id, title: b.title, subject: b.subject, start: start, end: end, exam: b.noCheck)

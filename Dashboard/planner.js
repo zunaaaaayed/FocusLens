@@ -4,15 +4,19 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FocusPlanner = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  const END_OF_DAY = 1439; // never create a cross-midnight session
+  const END_OF_DAY = 1500; // 01:00 the following morning
   const minute = (value) => {
     if (!/^\d{2}:\d{2}$/.test(value || "")) return NaN;
     const [h, m] = value.split(":").map(Number);
-    return h < 24 && m < 60 ? h * 60 + m : NaN;
+    return h * 60 + m <= END_OF_DAY && m < 60 ? h * 60 + m : NaN;
   };
   const clock = (n) => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
   const dateOK = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || "") && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0,10) === s;
   const addDay = (s, n = 1) => new Date(Date.parse(s + "T12:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+  // The study day rolls over at 01:00 Paris time, not midnight.
+  const studyDay = (date, minutes) => minutes < 60 ? addDay(date, -1) : date;
+  const studyMinute = minutes => minutes < 60 ? minutes + 1440 : minutes;
+  const actualSlot = (date, minutes) => ({date: minutes >= 1440 ? addDay(date) : date, start:clock(minutes % 1440)});
   const empty = () => ({ overrides: {}, backlog: {} });
   const copy = (state) => ({ overrides: { ...(state?.overrides || {}) }, backlog: { ...(state?.backlog || {}) } });
   function blocks(base, state) {
@@ -41,7 +45,7 @@
     const anchorIndex=later.findIndex(l=>l.noCheck||progress[l.id]==="done"||minute(l.start)<=nowMinute);
     const movable=anchorIndex<0?later:later.slice(0,anchorIndex);
     const ceiling=anchorIndex<0?END_OF_DAY:minute(later[anchorIndex].start);
-    if (newEnd>ceiling || newEnd<=start) return fail(anchorIndex<0?"Not enough time before midnight. Add the remainder to backlog.":"This extension would overlap a fixed or already-started session. Add the remainder to backlog.");
+    if (newEnd>ceiling || newEnd<=start) return fail(anchorIndex<0?"Not enough time before the 1:00 AM cutoff. Add the remainder to backlog.":"This extension would overlap a fixed or already-started session. Add the remainder to backlog.");
     const next=copy(state), shifted=[], deferred=[];
     next.overrides[id]={date:today,start:b.start,end:clock(newEnd)};
     for (const l of movable) {
@@ -65,11 +69,14 @@
     return {ok:true,state:next};
   }
   function scheduleBacklog(base,state,id,date,start,today,nowMinute) {
-    const b=blocks(base,state).find(x=>x.id===id), a=minute(start);
+    const b=blocks(base,state).find(x=>x.id===id), picked=minute(start);
     if (!b?.backlog) return fail("This session is not in backlog.");
-    if (!dateOK(date)||date<today||!Number.isInteger(a)||(date===today&&a<nowMinute)) return fail("Choose a time in the future.");
+    if (!dateOK(date)||!Number.isInteger(picked)||picked>=1440) return fail("Choose a valid date and time.");
+    date=studyDay(date,picked);
+    const a=studyMinute(picked);
+    if (date<today||(date===today&&a<nowMinute)) return fail("Choose a time in the future.");
     const end=a+b.backlog.minutes;
-    if (end>END_OF_DAY) return fail("This session would cross midnight. Choose an earlier time or a later date.");
+    if (end>END_OF_DAY) return fail("This session would finish after 1:00 AM. Choose an earlier time or a later date.");
     const clash=blocks(base,state).find(l=>l.date===date&&!l.backlog&&l.id!==id&&a<minute(l.end)&&end>minute(l.start));
     if (clash) return fail(`That time overlaps ${clash.title}. Choose another slot.`);
     const next=copy(state);
@@ -90,5 +97,5 @@
     }
     return {date:addDay(today),start:"09:00"};
   }
-  return {empty,copy,blocks,days,minute,clock,addDay,extend,defer,scheduleBacklog,suggest};
+  return {empty,copy,blocks,days,minute,clock,addDay,studyDay,studyMinute,actualSlot,extend,defer,scheduleBacklog,suggest};
 });
