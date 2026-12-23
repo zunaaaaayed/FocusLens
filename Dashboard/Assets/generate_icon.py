@@ -1,4 +1,4 @@
-"""Generate the original FocusLens aperture icon (Pillow)."""
+"""Generate the original FocusLens glass-book icon (Pillow)."""
 from PIL import Image, ImageDraw, ImageFilter
 import math
 from pathlib import Path
@@ -7,45 +7,56 @@ N = 1024
 root = Path(__file__).resolve().parent
 im = Image.new('RGBA', (N, N))
 mask = Image.new('L', (N, N)); ImageDraw.Draw(mask).rounded_rectangle((60,60,964,964), radius=220, fill=255)
-# Deep sapphire glass with luminous turquoise reflections.
 bg = Image.new('RGBA', (N,N)); pix = bg.load()
 for y in range(N):
     for x in range(N):
-        a = math.exp(-((x-250)**2+(y-180)**2)/245000)
-        b = math.exp(-((x-790)**2+(y-815)**2)/145000)
-        pix[x,y] = (int(12+24*a+12*b),int(31+95*a+48*b),int(71+120*a+90*b),255)
+        a = math.exp(-((x-210)**2+(y-120)**2)/245000)
+        b = math.exp(-((x-820)**2+(y-850)**2)/170000)
+        pix[x,y] = (int(18+25*a+9*b),int(39+110*a+54*b),int(94+135*a+76*b),255)
 bg.putalpha(mask); im.alpha_composite(bg)
-shine=Image.new('RGBA',(N,N)); d=ImageDraw.Draw(shine)
-d.rounded_rectangle((63,63,961,961),radius=217,outline=(199,238,255,170),width=6)
-d.rounded_rectangle((80,80,944,944),radius=205,outline=(111,186,255,45),width=3)
-d.ellipse((135,140,889,894),fill=(0,8,30,110))
-im.alpha_composite(shine.filter(ImageFilter.GaussianBlur(1)))
-# A layered optic: chrome ring, glass inner ring, aperture blades.
+d = ImageDraw.Draw(im)
+d.rounded_rectangle((63,63,961,961), radius=217, outline=(209,242,255,190), width=7)
+d.rounded_rectangle((83,83,941,941), radius=197, outline=(134,199,255,60), width=3)
+# Curves for the spread of two open pages.
+def bezier(p0,p1,p2,p3,n=35):
+    return [((1-t)**3*p0[0]+3*(1-t)**2*t*p1[0]+3*(1-t)*t*t*p2[0]+t**3*p3[0],(1-t)**3*p0[1]+3*(1-t)**2*t*p1[1]+3*(1-t)*t*t*p2[1]+t**3*p3[1]) for t in (i/n for i in range(n+1))]
+def page(left=True):
+    top=bezier((205,282),(323,232),(433,252),(505,318))
+    bottom=bezier((505,724),(410,658),(310,649),(205,692))
+    pts=top+bottom
+    return pts if left else [(1024-x,y) for x,y in pts]
+shadow = Image.new('RGBA',(N,N)); sd=ImageDraw.Draw(shadow)
+for left in [True,False]: sd.polygon([(x+5,y+22) for x,y in page(left)],fill=(2,10,40,190))
+im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(25)))
+# A layered frosted page surface and soft shadow at the spine.
+for left in [True, False]:
+    pts=page(left); pm=Image.new('L',(N,N)); ImageDraw.Draw(pm).polygon(pts,fill=255)
+    lay=Image.new('RGBA',(N,N)); px=lay.load()
+    for y in range(230,750):
+        for x in range(180,845):
+            shade=math.exp(-((x-512)/80)**2)*.16
+            tt=(y-230)/520
+            px[x,y]=(int(245-37*tt-30*shade),int(251-25*tt-22*shade),int(255-8*tt),255)
+    lay.putalpha(pm); im.alpha_composite(lay)
+    d=ImageDraw.Draw(im); d.line(pts+[pts[0]],fill=(228,251,255,245),width=6,joint='curve')
+# Lines lean with the pages to suggest notes and revision.
 d=ImageDraw.Draw(im)
-d.ellipse((151,151,873,873),fill=(7,24,54,255),outline=(171,219,253,230),width=9)
-d.ellipse((171,171,853,853),outline=(53,110,184,255),width=11)
-d.ellipse((190,190,834,834),fill=(15,46,87,255),outline=(101,191,238,190),width=5)
-center=(512,512)
-def pt(r,a):
-    return (center[0]+r*math.cos(a), center[1]+r*math.sin(a))
-colors=[(112,226,250,255),(65,186,246,255),(61,142,234,255),(72,108,214,255),(81,150,235,255),(99,204,245,255)]
-for i in range(6):
-    a=math.radians(-90+i*60)
-    outer=[pt(305,a+math.radians(t)) for t in range(0,61,3)]
-    polygon=outer+[pt(145,a+math.radians(112)),pt(145,a+math.radians(52))]
-    d.polygon(polygon,fill=colors[i],outline=(13,45,95,255),width=5)
-    d.line([outer[0],*outer[1:],pt(145,a+math.radians(112))],fill=(190,241,255,160),width=3)
-d.ellipse((374,374,650,650),fill=(4,27,64,255),outline=(104,201,245,230),width=6)
-# Highlight and a tiny central focus point.
-d.ellipse((390,390,634,634),outline=(48,111,173,255),width=4)
-d.ellipse((428,427,596,595),fill=(16,67,113,255),outline=(71,159,212,255),width=4)
-d.ellipse((477,477,547,547),fill=(190,245,255,255))
-d.ellipse((491,491,533,533),fill=(237,255,255,255))
-# Optical glass reflection.
-glaze=Image.new('RGBA',(N,N)); g=ImageDraw.Draw(glaze)
-g.arc((165,165,859,859),210,301,fill=(229,252,255,225),width=13)
-g.arc((197,197,827,827),206,275,fill=(239,254,255,100),width=5)
-g.arc((165,165,859,859),30,94,fill=(77,194,249,150),width=8)
-im.alpha_composite(glaze)
-im.save(root/'FocusLens.png')
+for n in range(3):
+    yy=365+n*72
+    line=bezier((253,yy-15),(326,yy-36),(397,yy-20),(459,yy+11))
+    d.line(line,fill=(57,115,180,210),width=16,joint='curve')
+    if n<2:
+        d.line([(1024-x,y) for x,y in line],fill=(57,115,180,200),width=16,joint='curve')
+# Small check mark on a frosted teal rounded square, distinct from a camera lens.
+shadow=Image.new('RGBA',(N,N)); sd=ImageDraw.Draw(shadow);sd.rounded_rectangle((661,566,872,777),radius=62,fill=(0,12,35,155));im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(16)))
+badge_mask=Image.new('L',(N,N));ImageDraw.Draw(badge_mask).rounded_rectangle((652,546,861,755),radius=58,fill=255)
+badge=Image.new('RGBA',(N,N));bp=badge.load()
+for y in range(546,756):
+    for x in range(652,862):
+        t=(y-546)/210;bp[x,y]=(int(31+7*t),int(213-43*t),int(184+20*t),255)
+badge.putalpha(badge_mask);im.alpha_composite(badge);d=ImageDraw.Draw(im)
+d.rounded_rectangle((655,549,858,752),radius=55,outline=(180,255,244,240),width=5)
+points=[(705,645),(742,682),(812,610)];d.line(points,fill=(248,255,255,255),width=26,joint='curve')
+for x,y in [points[0],points[-1]]: d.ellipse((x-13,y-13,x+13,y+13),fill=(248,255,255,255))
+im.save(root/'FocusLens.png',optimize=True)
 im.save(root/'FocusLens.icns',format='ICNS')
