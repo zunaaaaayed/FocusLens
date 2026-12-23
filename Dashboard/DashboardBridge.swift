@@ -23,6 +23,7 @@ extension App {
         lastDashboardChanges = dashboardChanges()
         web.loadFileURL(path, allowingReadAccessTo: root)
         miniModel.load(root: root)
+        syncAppleCalendar()
     }
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         syncProgress()
@@ -45,6 +46,7 @@ extension App {
                 to: root.appendingPathComponent("routine.json"), options: .atomic)
             miniModel.load(root: root)
             scheduleNotifications()
+            syncAppleCalendar()
             WidgetCenter.shared.reloadAllTimelines()
         } catch {
             NSLog("Routine save failed: %@", error.localizedDescription)

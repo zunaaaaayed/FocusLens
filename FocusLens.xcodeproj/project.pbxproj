@@ -21,6 +21,7 @@
 		A00000000000000000000087 /* WidgetTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000047 /* WidgetTimeline.swift */; };
 		A00000000000000000000088 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000048 /* WidgetViews.swift */; };
 		A000000000000000000000A2 /* FocusLensStudy.icns in Resources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000A1 /* FocusLensStudy.icns */; };
+		A00000000000000000000089 /* CalendarSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000049 /* CalendarSync.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -72,6 +73,7 @@
 		A000000000000000000000A1 /* FocusLensStudy.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Assets/FocusLensStudy.icns; sourceTree = "<group>"; };
 		A000000000000000000000A3 /* planner.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = planner.js; sourceTree = "<group>"; };
 		A000000000000000000000A4 /* planner.test.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = planner.test.js; sourceTree = "<group>"; };
+		A00000000000000000000049 /* CalendarSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSync.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -131,6 +133,7 @@
 				A00000000000000000000045 /* MiniWidgets.swift */,
 				A00000000000000000000044 /* Notifications.swift */,
 				A00000000000000000000043 /* DashboardBridge.swift */,
+				A00000000000000000000049 /* CalendarSync.swift */,
 				A00000000000000000000042 /* DashboardWindow.swift */,
 				A00000000000000000000041 /* FocusLensLauncher.swift */,
 				A00000000000000000000040 /* StudyModels.swift */,
@@ -260,6 +263,7 @@
 				A00000000000000000000085 /* MiniWidgets.swift in Sources */,
 				A00000000000000000000084 /* Notifications.swift in Sources */,
 				A00000000000000000000083 /* DashboardBridge.swift in Sources */,
+				A00000000000000000000089 /* CalendarSync.swift in Sources */,
 				A00000000000000000000082 /* DashboardWindow.swift in Sources */,
 				A00000000000000000000081 /* FocusLensLauncher.swift in Sources */,
 				A00000000000000000000080 /* StudyModels.swift in Sources */,

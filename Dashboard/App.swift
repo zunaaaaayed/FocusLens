@@ -25,6 +25,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMess
         return sibling
     }()
     let miniModel = MiniStudyModel()
+    let studyCalendar = StudyCalendarSync()
     var miniPanels: [NSPanel] = []
     var pinMini = false
     var progressURL: URL { root.appendingPathComponent("progress.json") }
@@ -77,6 +78,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMess
             ("Toggle Pin Mini Widgets", #selector(togglePinMini), ""),
             ("Reload Schedule", #selector(reload), "r"), ("Adding Widgets…", #selector(widgetHelp), ""),
             ("Enable Notifications", #selector(enableNotifications), ""),
+            ("Sync Apple Calendar", #selector(enableAppleCalendar), ""),
             ("Quit FocusLens", #selector(quit), "q"),
         ] {
             let item = appMenu.addItem(withTitle: title, action: action, keyEquivalent: key)
@@ -107,6 +109,8 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMess
         menu.addItem(
             withTitle: "Enable / refresh notifications", action: #selector(enableNotifications),
             keyEquivalent: "")
+        menu.addItem(
+            withTitle: "Sync Apple Calendar", action: #selector(enableAppleCalendar), keyEquivalent: "")
         menu.addItem(.separator())
         menu.addItem(withTitle: "Quit FocusLens", action: #selector(quit), keyEquivalent: "q")
         for item in menu.items { item.target = self }
