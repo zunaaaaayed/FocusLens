@@ -12,6 +12,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMess
     var menuItem: NSStatusItem!
     var desktopMode = false
     var reloadTimer: Timer?
+    var notificationRevision = 0
     var lastDashboardChanges: [String: Date] = [:]
     let root: URL = {
         let sibling = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("Dashboard")
@@ -44,6 +45,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMess
         }
         let config = WKWebViewConfiguration()
         config.userContentController.add(self, name: "progress")
+        config.userContentController.add(self, name: "routine")
         web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self
         let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1280, height: 800)

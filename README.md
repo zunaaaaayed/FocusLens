@@ -20,6 +20,7 @@ A macOS study planner with a dashboard, reminders, native WidgetKit widgets and 
 - `MiniWidgets.swift`: movable mini windows.
 - `WidgetTimeline.swift`, `WidgetViews.swift`, `Widgets.swift`: native widget timeline, appearance, and configuration.
 - `index.html`, `dashboard.css`, `dashboard.js`: dashboard layout, style, and interactions.
+- `planner.js`, `planner.test.js`: pure routine adjustment logic and scenario tests.
 
 ## Formatting
 
@@ -28,3 +29,11 @@ Run `./Dashboard/format.sh` to format Swift sources with Apple's bundled `swift-
 ## Data and privacy
 
 The sample plan is generated locally. Your real schedule files and progress are ignored by Git. Native widgets use the schedule bundled at build time (not live progress); rebuild and run after changing the schedule. The current schedule format includes dates, subjects, session times, recap points, and exam flags. The example uses the dashboard's Paris timezone.
+
+## Flexible routine and backlog
+
+Use the quick buttons on a current or next study session today, or click **Adjust** beside any unfinished session on today's agenda. Extensions add 15, 30, or 60 minutes and preserve the original gaps between later flexible blocks. Fixed exams and already-started or completed sessions are not moved. If later work no longer fits before a fixed session or midnight, FocusLens moves it into the backlog; extensions that themselves cannot fit are rejected.
+
+Add remaining work to backlog with an estimated duration. The backlog panel lets you pick a new date and time, with a suggested after-plan slot that leaves a buffer. Conflicting or past times are rejected. Undo the most recent routine change from the dashboard. The original timetable stays intact; `Dashboard/routine.json` stores private adjustments. The dashboard, mini windows and local notifications use the effective timetable. Native WidgetKit widgets still read their bundled schedule, and Google Calendar is not automatically changed.
+
+Run `node Dashboard/planner.test.js` to test scheduling scenarios.

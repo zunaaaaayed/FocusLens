@@ -6,7 +6,7 @@ import WidgetKit
 
 extension App {
     func dashboardChanges() -> [String: Date] {
-        let names = ["index.html", "schedule.js", "dashboard.css", "dashboard.js"]
+        let names = ["index.html", "schedule.js", "dashboard.css", "dashboard.js", "planner.js"]
         return Dictionary(
             uniqueKeysWithValues: names.compactMap { name in
                 guard
@@ -24,7 +24,34 @@ extension App {
         web.loadFileURL(path, allowingReadAccessTo: root)
         miniModel.load(root: root)
     }
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { syncProgress() }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        syncProgress()
+        syncRoutine()
+    }
+    func syncRoutine() {
+        if let data = try? JSONEncoder().encode(readRoutine(root: root)),
+            let json = String(data: data, encoding: .utf8)
+        {
+            web.evaluateJavaScript("window.setRoutine?.(\(json))", completionHandler: nil)
+        }
+    }
+    func saveRoutine(_ data: Data) {
+        do {
+            let routine = try JSONDecoder().decode(RoutineState.self, from: data)
+            guard let base = readBaseSchedule(root: root), validRoutine(routine, base: base) else {
+                throw CocoaError(.fileWriteInvalidFileName)
+            }
+            try JSONEncoder().encode(routine).write(
+                to: root.appendingPathComponent("routine.json"), options: .atomic)
+            miniModel.load(root: root)
+            scheduleNotifications()
+            WidgetCenter.shared.reloadAllTimelines()
+        } catch {
+            NSLog("Routine save failed: %@", error.localizedDescription)
+            syncRoutine()
+            web.evaluateJavaScript("window.routineSaveFailed?.()", completionHandler: nil)
+        }
+    }
     func syncProgress() {
         if let data = try? JSONEncoder().encode(progress), let s = String(data: data, encoding: .utf8) {
             web.evaluateJavaScript("window.setProgress?.(\(s))", completionHandler: nil)
@@ -39,11 +66,18 @@ extension App {
     func userContentController(
         _ userContentController: WKUserContentController, didReceive message: WKScriptMessage
     ) {
-        guard let s = message.body as? String, let data = s.data(using: .utf8),
+        guard let s = message.body as? String, let data = s.data(using: .utf8) else { return }
+        if message.name == "routine" {
+            saveRoutine(data)
+            return
+        }
+        guard message.name == "progress",
             let parsed = try? JSONDecoder().decode([String: String].self, from: data)
         else { return }
         progress = parsed
         save()
+        miniModel.load(root: root)
+        scheduleNotifications()
     }
     func snapshot() {
         web.evaluateJavaScript("window.location.href") { _, _ in

@@ -50,17 +50,18 @@ final class MiniStudyModel: ObservableObject {
         let exam: Bool
     }
     func load(root: URL) {
-        guard let data = try? Data(contentsOf: root.appendingPathComponent("schedule.js")),
-            let js = String(data: data, encoding: .utf8), let range = js.range(of: "="),
-            let json = js[range.upperBound...].trimmingCharacters(in: CharacterSet(charactersIn: "; \n\r\t"))
-                .data(using: .utf8), let days = try? JSONDecoder().decode([Day].self, from: json)
-        else { return }
+        guard let days = readEffectiveSchedule(root: root) else { return }
+        let progress =
+            (try? Data(contentsOf: root.appendingPathComponent("progress.json"))).flatMap {
+                try? JSONDecoder().decode([String: String].self, from: $0)
+            } ?? [:]
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.timeZone = TimeZone(identifier: "Europe/Paris")
         f.dateFormat = "yyyy-MM-dd HH:mm"
         entries = days.flatMap { day in
             day.blocks.compactMap { b in
+                guard b.noCheck || progress[b.id] != "done" else { return nil }
                 guard let start = f.date(from: day.date + " " + b.start),
                     let end = f.date(from: day.date + " " + b.end)
                 else { return nil }

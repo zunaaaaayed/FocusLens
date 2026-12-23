@@ -15,12 +15,14 @@ extension App {
         }
     }
     func scheduleNotifications() {
-        guard !CommandLine.arguments.contains("--preview"),
-            let data = try? Data(contentsOf: root.appendingPathComponent("schedule.js")),
-            let js = String(data: data, encoding: .utf8), let range = js.range(of: "="),
-            let json = js[range.upperBound...].trimmingCharacters(in: CharacterSet(charactersIn: "; \n\r\t"))
-                .data(using: .utf8), let days = try? JSONDecoder().decode([Day].self, from: json)
+        if !Thread.isMainThread {
+            DispatchQueue.main.async { [weak self] in self?.scheduleNotifications() }
+            return
+        }
+        guard !CommandLine.arguments.contains("--preview"), let days = readEffectiveSchedule(root: root)
         else { return }
+        notificationRevision += 1
+        let revision = notificationRevision
         let now = Date()
         let horizon = now.addingTimeInterval(30 * 3600)
         var requests: [UNNotificationRequest] = []
@@ -54,6 +56,7 @@ extension App {
                     "Review unfinished sessions and reschedule them in FocusLens.")
             }
             for b in day.blocks {
+                guard b.noCheck || progress[b.id] != "done" else { continue }
                 guard let start = formatter.date(from: day.date + " " + b.start),
                     let end = formatter.date(from: day.date + " " + b.end)
                 else { continue }
@@ -70,14 +73,24 @@ extension App {
             }
         }
         notifications.getPendingNotificationRequests { [weak self] pending in
-            guard let self else { return }
-            let desired = Set(requests.map { $0.identifier })
-            let existing = Set(pending.map { $0.identifier })
-            self.notifications.removePendingNotificationRequests(
-                withIdentifiers: Array(existing.subtracting(desired)))
-            for req in requests where !existing.contains(req.identifier) {
-                self.notifications.add(req) { error in
-                    if let error { NSLog("Reminder error: %@", error.localizedDescription) }
+            DispatchQueue.main.async {
+                guard let self, self.notificationRevision == revision else { return }
+                let desired = Set(requests.map { $0.identifier })
+                let existing = Dictionary(uniqueKeysWithValues: pending.map { ($0.identifier, $0) })
+                self.notifications.removePendingNotificationRequests(
+                    withIdentifiers: Array(Set(existing.keys).subtracting(desired)))
+                for req in requests {
+                    let old = existing[req.identifier]
+                    let newTrigger = req.trigger as? UNCalendarNotificationTrigger
+                    let oldTrigger = old?.trigger as? UNCalendarNotificationTrigger
+                    if oldTrigger?.dateComponents == newTrigger?.dateComponents,
+                        old?.content.title == req.content.title, old?.content.body == req.content.body
+                    {
+                        continue
+                    }
+                    self.notifications.add(req) { error in
+                        if let error { NSLog("Reminder error: %@", error.localizedDescription) }
+                    }
                 }
             }
         }
@@ -97,6 +110,8 @@ extension App {
                 self.progress[block] = response.actionIdentifier
                 self.save()
                 self.syncProgress()
+                self.miniModel.load(root: self.root)
+                self.scheduleNotifications()
             } else {
                 self.showDashboard()
             }

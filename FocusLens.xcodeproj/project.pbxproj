@@ -70,6 +70,8 @@
 		A0000000000000000000004B /* dashboard.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = dashboard.js; sourceTree = "<group>"; };
 		A0000000000000000000004C /* schedule.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = schedule.js; sourceTree = "<group>"; };
 		A000000000000000000000A1 /* FocusLensStudy.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Assets/FocusLensStudy.icns; sourceTree = "<group>"; };
+		A000000000000000000000A3 /* planner.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = planner.js; sourceTree = "<group>"; };
+		A000000000000000000000A4 /* planner.test.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = planner.test.js; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -119,6 +121,8 @@
 				A000000000000000000000A1 /* FocusLensStudy.icns */,
 				A0000000000000000000004C /* schedule.js */,
 				A0000000000000000000004B /* dashboard.js */,
+				A000000000000000000000A3 /* planner.js */,
+				A000000000000000000000A4 /* planner.test.js */,
 				A0000000000000000000004A /* dashboard.css */,
 				A00000000000000000000049 /* index.html */,
 				A00000000000000000000048 /* WidgetViews.swift */,
